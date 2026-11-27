@@ -14,13 +14,10 @@ const navigation = [
 ];
 
 const socials = [
-  { label: "WhatsApp", href: "https://whatsapp.com/channel/0029VbDumka3LdQdSeGxXK0D" },
-  { label: "Instagram", href: "https://www.instagram.com/aitd.synarch/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/aitdsynarch" },
-  { label: "GitHub", href: "https://github.com/aitdsynarch/" },
-  { label: "Discord", href: "https://discord.com/users/aitd.synarch" },
-  { label: "Reddit", href: "https://www.reddit.com/user/aitdsynarch/" },
-  { label: "X", href: "https://x.com/aitdsynarch" },
+  { label: "WhatsApp", href: "https://whatsapp.com/channel/0029VbEIZQO4o7qCxq5vH11n" },
+  { label: "Instagram", href: "https://www.instagram.com/inviants?dmpr=dzJpanBiazVhdjh1" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/" },
+  { label: "GitHub", href: "https://github.com/inviants/" },
   { label: "YouTube", href: "https://youtube.com/" },
 
 ];
