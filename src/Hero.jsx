@@ -52,9 +52,7 @@ export default function Hero() {
       <HeroBackground />
 
       {/* Navbar */}
-      <div className="relative z-30">
-        <Navbar />
-      </div>
+      
 
       {/* Hero Content */}
       <div className="relative z-10 mx-auto grid min-h-[78vh] max-w-7xl items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4">

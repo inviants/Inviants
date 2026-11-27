@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const links = [
   { label: "About", to: "/#about" },
   { label: "What We Do", to: "/#what-we-do" },
-  { label: "Events", to: "/#events" },
+  { label: "Events", to: "/events" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -68,21 +68,21 @@ export default function Navbar() {
 
   return (
     <header
-      id="top"
-      className="relative z-50 text-[#191919]"
-    >
+  id="top"
+  className="relative z-50 text-[#191919] bg-[#FAF9F6]/75 backdrop-blur-xl backdrop-saturate-150 border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.04)]"
+>
       <nav
-        aria-label="Main navigation"
-        className="w-full px-1 sm:px-3 lg:px-8"
-      >
-        <div className="flex min-h-[76px] items-center justify-between gap-5 sm:min-h-[88px]">
+  aria-label="Main navigation"
+  className="w-full px-1 sm:px-3 lg:px-8"
+>
+        <div className="flex min-h-[64px] items-center justify-between gap-5">
 
           {/* Brand Logo */}
           <Link
             to="/"
             onClick={closeMenu}
             aria-label="Inviants home"
-            className="group flex shrink-0 items-center gap-3"
+            className="group ml-3 flex shrink-0 items-center gap-3 sm:ml-5 lg:ml-8"
           >
             <img
               src="/inviants.svg"
@@ -108,7 +108,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden items-center gap-5 lg:flex">
+          <div className="mr-14 hidden items-center gap-5 lg:flex">
             <Link
               to="/join"
               className="group inline-flex items-center gap-4 bg-[#191919] px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-[#F0440A]"
@@ -138,7 +138,7 @@ export default function Navbar() {
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[6px] border border-black/15 transition-colors hover:border-[#F0440A] lg:hidden"
+            className="flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-[6px] border border-black/15 transition-colors hover:border-[#F0440A] lg:hidden"
           >
             <motion.span
               animate={
