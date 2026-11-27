@@ -1,6 +1,6 @@
 import ContactForm from "../components/ContactForm";
 import React, { useState } from "react";
-import Footer from "../components/Footer";
+
 
 const contactDetails = [
   {
@@ -150,8 +150,7 @@ ${form.message}
 
       
 
-      {/* FOOTER */}
-      <Footer/>
+      
 
     </main>
   );
