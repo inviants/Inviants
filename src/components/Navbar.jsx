@@ -60,8 +60,9 @@ export default function Navbar() {
       className="relative z-50  text-[#191919]"
     >
       <nav
-  aria-label="Main navigation"
-  className="w-full px-5 sm:px-10 lg:px-16"
+   aria-label="Main navigation"
+  className="w-full px-1 sm:px-3 lg:px-8"
+
 >
         <div className="flex min-h-[76px] items-center justify-between gap-5 sm:min-h-[88px]">
 
