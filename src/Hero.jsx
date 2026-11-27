@@ -135,7 +135,7 @@ export default function Hero() {
   {/* Image Label */}
   <div className="absolute bottom-3 right-2 flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-black/45">
     <span className="h-px w-6 bg-[#F0440A]" />
-    SYNARCH / 001
+    INVIANTS / 001
   </div>
 </motion.div>
       </div>

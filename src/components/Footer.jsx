@@ -8,8 +8,8 @@ import AntAnimation from "./AntAnimation";
 const navigation = [
   { label: "About", href: "#about" },
   { label: "What We Do", href: "#what-we-do" },
-  { label: "Events", href: "#events" },
-  { label: "Projects", href: "#projects" },
+  { label: "Events", href: "events" },
+  { label: "contact", href: "contact" },
   { label: "Join Us", href: "#join" },
 ];
 

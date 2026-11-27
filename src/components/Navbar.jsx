@@ -65,7 +65,7 @@ export default function Navbar() {
 >
         <div className="flex min-h-[76px] items-center justify-between gap-5 sm:min-h-[88px]">
 
-          {/* Brand */}
+         
          {/* Brand */}
 <a
   href="#home"
@@ -76,7 +76,7 @@ export default function Navbar() {
   <img
     src="/inviants.svg"
     alt="Inviants Logo"
-    className="h-14 w-50 shrink-0 object-contain"
+    className="h-12 w-50 shrink-0 object-contain"
   />
 
   
@@ -100,12 +100,12 @@ export default function Navbar() {
           {/* Desktop actions */}
           
 <div className="hidden items-center gap-5 lg:flex">
-  <Link
+  {/* <Link
     to="/"
     className="text-[11px] font-semibold uppercase tracking-[0.12em] text-black/50 transition-colors hover:text-[#F0440A]"
   >
     Explore
-  </Link>
+  </Link> */}
 
   <Link
     to="/join"
