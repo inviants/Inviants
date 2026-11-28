@@ -99,7 +99,7 @@ export default function Hero() {
 </button>
 
             <a
-  href="#about"
+  href="/code-studio"
   className="border-b border-black/50 pb-1 text-sm font-semibold transition-colors hover:border-[#F0440A] hover:text-[#F0440A]"
 >
   Discover what we do
