@@ -275,18 +275,18 @@ function Dashboard() {
             <ContinueLearning stats={stats} />
           </div>
 
-            <div className="space-y-6 lg:col-span-2">
+            {/* <div className="space-y-6 lg:col-span-2">
            <ProgrammingLanguage/>
-          </div>
+          </div> */}
          
 
           <div className="space-y-6">
             <ProblemLibrary stats={stats} />
           </div>
 
-          <div className="space-y-6">
+          {/* <div className="space-y-6">
             <LanguageStats/>
-          </div>
+          </div> */}
 
 
           
