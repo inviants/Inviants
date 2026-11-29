@@ -1,15 +1,37 @@
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+
+import { useEffect } from "react";
 
 import Home from "./Pages/Home";
 import JoinForm from "./Pages/JoinForm";
 import Contact from "./Pages/Contact";
 import Events from "./Pages/Events";
+
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
 import { getDSARoutes } from "./dsaprob";
 
 import "./App.css";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [pathname]);
+
+  return null;
+}
 
 function AppContent() {
   const location = useLocation();
@@ -18,12 +40,17 @@ function AppContent() {
 
   return (
     <>
+      {/* Scroll to top on route change */}
+      <ScrollToTop />
+
+      {/* Navbar */}
       {!isCodeStudio && (
         <div className="fixed top-0 left-0 w-full z-[9999]">
           <Navbar />
         </div>
       )}
 
+      {/* Main Content */}
       <div className={isCodeStudio ? "" : "pt-14"}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -35,6 +62,7 @@ function AppContent() {
         </Routes>
       </div>
 
+      {/* Footer */}
       {!isCodeStudio && <Footer />}
     </>
   );
