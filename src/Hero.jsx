@@ -77,21 +77,15 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => {
-                setError("");
-                setCoupon("");
-                setShowCoupon(true);
-              }}
-              className="group inline-flex items-center gap-3 bg-[#F0440A] px-6 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-black"
-            >
-              Explore COURSES
-
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                ↗
-              </span>
-            </button>
+            <Link
+  to="https://code-studio.inviants.com"
+  className="group inline-flex items-center gap-3 bg-[#F0440A] px-6 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-black"
+>
+  INVIANTS Code Studio
+  <span className="transition-transform duration-300 group-hover:translate-x-1">
+    ↗
+  </span>
+</Link>
 
           <Link
   to="/code-studio"
