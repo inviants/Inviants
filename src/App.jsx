@@ -18,6 +18,8 @@ import Footer from "./components/Footer";
 import { getDSARoutes } from "./dsaprob";
 
 import "./App.css";
+import Careers from "./components/Careers/Careers";
+import CareerForm from "./components/Careers/Components/CareerForm";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -57,6 +59,8 @@ function AppContent() {
           <Route path="/join" element={<JoinForm />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/careers" element={<Careers/>}/>
+          <Route path="/careers/apply" element={<CareerForm />}/>
 
           {getDSARoutes()}
         </Routes>

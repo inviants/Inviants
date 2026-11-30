@@ -8,11 +8,10 @@ import FooterWordmark from "./FooterWordmark";
 import AntAnimation from "./AntAnimation";
 
 const navigation = [
-  { label: "About", to: "/#about" },
-  { label: "What We Do", to: "/#what-we-do" },
   { label: "Events", to: "/events" },
   { label: "Contact", to: "/contact" },
   { label: "Join Us", to: "/join" },
+  { label: "Careers", to: "/careers" },
 ];
 
 const socials = [
