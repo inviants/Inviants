@@ -12,24 +12,89 @@ const benefits = [
     name: "ADRI BROADBAND",
     image: "/images/adri.avif",
   },
+  {
+    id: 3,
+    name: "SHOPSINDHU",
+    image: "/images/shopsindhu.png",
+  },
+  {
+    id: 4,
+    name: "WIDWORK",
+    image: "/images/Widwork1.png",
+  },
 ];
 
 const BenefitCard = ({ item }) => (
-  <article className="group w-[calc((100vw-56px)/3)] min-w-0 shrink-0 overflow-hidden border border-white/15 bg-[#151616] transition-all duration-300 hover:border-[#F0440A] sm:w-[calc((100vw-80px)/3)] md:w-[calc((100%-40px)/3)]">
-
+  <article
+    className="
+      group
+      w-[180px]
+      shrink-0
+      overflow-hidden
+      border border-white/15
+      bg-[#151616]
+      transition-all duration-300
+      hover:border-[#F0440A]
+      sm:w-[220px]
+      md:w-[250px]
+      lg:w-[280px]
+    "
+  >
     {/* IMAGE */}
-    <div className="h-[85px] overflow-hidden sm:h-[120px] md:h-[160px] lg:h-[190px]">
+    <div
+      className="
+        flex
+        h-[110px]
+        w-full
+        items-center
+        justify-center
+        overflow-hidden
+        bg-white
+        p-3
+        sm:h-[130px]
+        md:h-[155px]
+        lg:h-[175px]
+      "
+    >
       <img
         src={item.image}
         alt={item.name}
         loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        className="
+          h-full
+          w-full
+          object-contain
+          transition-transform
+          duration-500
+          group-hover:scale-105
+        "
       />
     </div>
 
     {/* NAME */}
-    <div className="flex min-h-[48px] items-center justify-between gap-1 px-2 py-3 sm:px-3 md:px-4 md:py-4">
-      <h3 className="min-w-0 break-words text-[9px] font-medium leading-tight tracking-tight text-[#F1EFE5] sm:text-[11px] md:text-sm lg:text-base">
+    <div
+      className="
+        flex
+        min-h-[50px]
+        items-center
+        justify-between
+        gap-2
+        px-3
+        py-3
+        sm:px-4
+      "
+    >
+      <h3
+        className="
+          min-w-0
+          text-[10px]
+          font-medium
+          tracking-wide
+          text-[#F1EFE5]
+          sm:text-xs
+          md:text-sm
+        "
+      >
         {item.name}
       </h3>
 
@@ -38,21 +103,26 @@ const BenefitCard = ({ item }) => (
         <span className="h-1.5 w-1.5 bg-[#F0440A]" />
       </span>
     </div>
-
   </article>
 );
 
 export default function BenefitCards() {
-  // Duplicate cards for seamless marquee animation
   const repeatedBenefits = [...benefits, ...benefits];
 
   return (
     <div className="group w-full overflow-hidden">
 
       <div
-        className="flex w-max gap-3 sm:gap-4 md:gap-5 group-hover:[animation-play-state:paused]"
+        className="
+          flex
+          w-max
+          gap-3
+          sm:gap-4
+          md:gap-5
+          group-hover:[animation-play-state:paused]
+        "
         style={{
-          animation: "benefit-marquee 20s linear infinite",
+          animation: "benefit-marquee 25s linear infinite",
         }}
       >
         {repeatedBenefits.map((item, index) => (
@@ -68,6 +138,7 @@ export default function BenefitCards() {
           from {
             transform: translateX(-50%);
           }
+
           to {
             transform: translateX(0);
           }
