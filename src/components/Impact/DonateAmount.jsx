@@ -42,14 +42,13 @@ export default function DonateAmount({ onDonate }) {
     setLoading(true);
 
     try {
-      // Load Razorpay Checkout
       const loaded = await loadRazorpayScript();
 
       if (!loaded) {
         throw new Error("Unable to load Razorpay Checkout.");
       }
 
-      // Create order on backend
+      // Create order
       const orderResponse = await fetch(
         `${API_URL}/api/payments/create-order`,
         {
@@ -83,7 +82,6 @@ export default function DonateAmount({ onDonate }) {
 
         handler: async function (response) {
           try {
-            // Verify payment on backend
             const verifyResponse = await fetch(
               `${API_URL}/api/payments/verify`,
               {
@@ -106,6 +104,7 @@ export default function DonateAmount({ onDonate }) {
             onDonate?.(value);
           } catch (error) {
             console.error("Verification error:", error);
+
             alert(
               "Payment received, but verification is pending. Please contact support."
             );
@@ -125,7 +124,9 @@ export default function DonateAmount({ onDonate }) {
 
       razorpay.on("payment.failed", function (response) {
         console.error("Payment failed:", response.error);
+
         alert("Payment failed. Please try again.");
+
         setLoading(false);
       });
 
@@ -133,55 +134,58 @@ export default function DonateAmount({ onDonate }) {
 
     } catch (error) {
       console.error("Payment error:", error);
+
       alert(error.message || "Something went wrong.");
+
       setLoading(false);
     }
   };
 
   return (
-    <div className="w-full max-w-[440px] border border-black/15 bg-[#FAF9F4] p-6 shadow-[0_15px_50px_rgba(0,0,0,0.06)] sm:p-8">
+    <div className="mx-auto w-full max-w-[440px] min-w-0 border border-black/15 bg-[#FAF9F4] p-4 shadow-[0_15px_50px_rgba(0,0,0,0.06)] sm:p-6 md:p-8">
 
       {/* Card Header */}
-      <div className="flex items-center justify-between border-b border-black/15 pb-5">
-        <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F0440A]">
+      <div className="flex items-center justify-between gap-3 border-b border-black/15 pb-4 sm:pb-5">
+        <div className="min-w-0">
+          <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#F0440A] sm:text-[10px] sm:tracking-[0.2em]">
             YOUR CONTRIBUTION
           </p>
 
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-            Make a Contribution<span className="text-[#F0440A]">.</span>
+          <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+            Make a Contribution
+            <span className="text-[#F0440A]">.</span>
           </h2>
         </div>
 
-        <span className="font-mono text-xs text-black/35">
+        <span className="shrink-0 font-mono text-[11px] text-black/35 sm:text-xs">
           ₹ / INR
         </span>
       </div>
 
       {/* Description */}
-      <p className="mt-5 text-sm leading-relaxed text-black/50">
+      <p className="mt-4 text-xs leading-relaxed text-black/50 sm:mt-5 sm:text-sm">
         Every contribution helps us create opportunities,
         support student initiatives and build a stronger community.
       </p>
 
       {/* Quick Amount Selection */}
-      <div className="mt-7">
+      <div className="mt-6 sm:mt-7">
         <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-black/50">
           Select an amount
         </p>
 
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {amounts.map((value) => (
             <button
               key={value}
               type="button"
               disabled={loading}
               onClick={() => setAmount(String(value))}
-              className={`border px-2 py-3 text-xs font-medium transition-all duration-200 ${
+              className={`min-h-[44px] border px-2 py-3 text-xs font-medium transition-all duration-200 sm:text-sm ${
                 Number(amount) === value
                   ? "border-[#F0440A] bg-[#F0440A] text-white"
                   : "border-black/15 text-black/65 hover:border-[#F0440A] hover:text-[#F0440A]"
-              }`}
+              } disabled:cursor-not-allowed disabled:opacity-50`}
             >
               ₹{value.toLocaleString("en-IN")}
             </button>
@@ -190,7 +194,7 @@ export default function DonateAmount({ onDonate }) {
       </div>
 
       {/* Custom Amount */}
-      <div className="mt-7">
+      <div className="mt-6 sm:mt-7">
         <label
           htmlFor="donation-amount"
           className="mb-3 block text-[10px] font-bold uppercase tracking-[0.16em] text-black/50"
@@ -199,7 +203,7 @@ export default function DonateAmount({ onDonate }) {
         </label>
 
         <div className="flex items-center border-b-2 border-black/25 transition-colors focus-within:border-[#F0440A]">
-          <span className="pr-3 text-3xl font-medium text-[#F0440A]">
+          <span className="pr-3 text-2xl font-medium text-[#F0440A] sm:text-3xl">
             ₹
           </span>
 
@@ -212,7 +216,7 @@ export default function DonateAmount({ onDonate }) {
             disabled={loading}
             onChange={(e) => setAmount(e.target.value)}
             placeholder="Enter amount"
-            className="w-full bg-transparent py-3 text-3xl font-semibold tracking-tight outline-none placeholder:text-black/20"
+            className="min-w-0 w-full bg-transparent py-3 text-2xl font-semibold tracking-tight outline-none placeholder:text-black/20 sm:text-3xl"
           />
         </div>
       </div>
@@ -226,14 +230,17 @@ export default function DonateAmount({ onDonate }) {
           !Number.isSafeInteger(Number(amount)) ||
           Number(amount) < 1
         }
-        className="mt-8 flex w-full items-center justify-between bg-[#191919] px-6 py-5 text-xs font-bold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-[#F0440A] disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-7 flex min-h-[52px] w-full items-center justify-between gap-3 bg-[#191919] px-4 py-4 text-[10px] font-bold uppercase tracking-[0.13em] text-white transition-all duration-300 hover:bg-[#F0440A] disabled:cursor-not-allowed disabled:opacity-40 sm:mt-8 sm:px-6 sm:py-5 sm:text-xs sm:tracking-[0.15em]"
       >
-        <span>{loading ? "Processing..." : "Contribute Now"}</span>
-        <span className="text-lg">↗</span>
+        <span>
+          {loading ? "Processing..." : "Contribute Now"}
+        </span>
+
+        <span className="shrink-0 text-lg">↗</span>
       </button>
 
       {/* Bottom Text */}
-      <p className="mt-5 text-center text-[10px] leading-relaxed text-black/40">
+      <p className="mt-4 text-center text-[9px] leading-relaxed text-black/40 sm:mt-5 sm:text-[10px]">
         Completely voluntary support. No obligation to contribute.
       </p>
 
