@@ -244,7 +244,7 @@ export default function Navbar() {
 
                 {/* Mobile Make an Impact Button */}
                 <Link
-                  to="/donate"
+                  to="/make_an_impact"
                   onClick={closeMenu}
                   className="mt-5 flex w-full items-center justify-between border border-[#F0440A] px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-[#F0440A] transition-colors hover:bg-[#F0440A] hover:text-white"
                 >
