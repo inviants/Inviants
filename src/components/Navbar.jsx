@@ -135,7 +135,7 @@ export default function Navbar() {
           <div className="ml-auto hidden items-center gap-2 sm:flex lg:hidden">
 
             <Link
-              to="/donate"
+              to="/make_an_impact"
               className="inline-flex items-center gap-2 border border-[#F0440A] px-3 py-3 text-[10px] font-bold uppercase tracking-wider text-[#F0440A] transition-colors hover:bg-[#F0440A] hover:text-white"
             >
               Impact
