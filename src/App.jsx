@@ -20,6 +20,7 @@ import { getDSARoutes } from "./dsaprob";
 import "./App.css";
 import Careers from "./components/Careers/Careers";
 import CareerForm from "./components/Careers/Components/CareerForm";
+import MakeImpact from "./components/Impact/MakeImpact";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -61,6 +62,7 @@ function AppContent() {
           <Route path="/events" element={<Events />} />
           <Route path="/careers" element={<Careers/>}/>
           <Route path="/careers/apply" element={<CareerForm />}/>
+          <Route path="/make_an_impact" element={<MakeImpact/>}/>
 
           {getDSARoutes()}
         </Routes>

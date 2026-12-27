@@ -40,7 +40,7 @@ export default function Navbar() {
       return () => clearTimeout(timer);
     }
 
-    // Scroll to top when navigating to homepage without hash
+    // Scroll to top when navigating to homepage
     if (location.pathname === "/" && !location.hash) {
       window.scrollTo({
         top: 0,
@@ -68,13 +68,13 @@ export default function Navbar() {
 
   return (
     <header
-  id="top"
-  className="relative z-50 text-[#191919] bg-[#FAF9F6]/75 backdrop-blur-xl backdrop-saturate-150 border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.04)]"
->
+      id="top"
+      className="relative z-50 text-[#191919] bg-[#FAF9F6]/75 backdrop-blur-xl backdrop-saturate-150 border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.04)]"
+    >
       <nav
-  aria-label="Main navigation"
-  className="w-full px-1 sm:px-3 lg:px-8"
->
+        aria-label="Main navigation"
+        className="w-full px-1 sm:px-3 lg:px-8"
+      >
         <div className="flex min-h-[64px] items-center justify-between gap-5">
 
           {/* Brand Logo */}
@@ -107,29 +107,50 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Desktop CTA */}
-          <div className="mr-14 hidden items-center gap-5 lg:flex">
+          {/* Desktop CTA Buttons */}
+          <div className="mr-14 hidden items-center gap-3 lg:flex">
+
+            {/* Make an Impact */}
+            <Link
+  to="/make_an_impact"
+  className="inline-flex items-center rounded-sm bg-[#F0440A]/10 px-4 py-2.5 text-[14px] font-medium tracking-wide text-[#F0440A] transition-all duration-300 hover:bg-[#F0440A] hover:text-white"
+>
+  Make an Impact
+</Link>
+            {/* Join INVIANTS */}
             <Link
               to="/join"
               className="group inline-flex items-center gap-4 bg-[#191919] px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-[#F0440A]"
             >
-              Join inviants
+              Join INVIANTS
 
               <span className="text-base transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                 ↗
               </span>
             </Link>
+
           </div>
 
           {/* Tablet CTA */}
-          <Link
-            to="/join"
-            className="ml-auto hidden items-center gap-3 border border-black/20 px-4 py-3 text-[11px] font-bold uppercase tracking-wider transition-colors hover:border-[#F0440A] hover:bg-[#F0440A] hover:text-white sm:inline-flex lg:hidden"
-          >
-            Join
+          <div className="ml-auto hidden items-center gap-2 sm:flex lg:hidden">
 
-            <span className="text-[#F0440A]">↗</span>
-          </Link>
+            <Link
+              to="/donate"
+              className="inline-flex items-center gap-2 border border-[#F0440A] px-3 py-3 text-[10px] font-bold uppercase tracking-wider text-[#F0440A] transition-colors hover:bg-[#F0440A] hover:text-white"
+            >
+              Impact
+              <span>↗</span>
+            </Link>
+
+            <Link
+              to="/join"
+              className="inline-flex items-center gap-2 bg-[#191919] px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#F0440A]"
+            >
+              Join
+              <span>↗</span>
+            </Link>
+
+          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -158,6 +179,7 @@ export default function Navbar() {
               className="block h-[2px] bg-[#191919]"
             />
           </button>
+
         </div>
 
         {/* Mobile Navigation */}
@@ -220,13 +242,24 @@ export default function Navbar() {
                   </motion.div>
                 ))}
 
-                {/* Mobile CTA */}
+                {/* Mobile Make an Impact Button */}
+                <Link
+                  to="/donate"
+                  onClick={closeMenu}
+                  className="mt-5 flex w-full items-center justify-between border border-[#F0440A] px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-[#F0440A] transition-colors hover:bg-[#F0440A] hover:text-white"
+                >
+                  Make an Impact
+
+                  <span className="text-lg">↗</span>
+                </Link>
+
+                {/* Mobile Join Button */}
                 <Link
                   to="/join"
                   onClick={closeMenu}
-                  className="mt-5 flex w-full items-center justify-between bg-[#F0440A] px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#191919]"
+                  className="mt-3 flex w-full items-center justify-between bg-[#191919] px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#F0440A]"
                 >
-                  Join the community
+                  Join the Community
 
                   <span className="text-lg">↗</span>
                 </Link>
@@ -235,10 +268,12 @@ export default function Navbar() {
                 <p className="mt-5 text-[10px] uppercase tracking-[0.16em] text-black/35">
                   Think · Learn · Build · Connect
                 </p>
+
               </div>
             </motion.div>
           )}
         </AnimatePresence>
+
       </nav>
 
       {/* Bottom Accent */}
@@ -254,6 +289,7 @@ export default function Navbar() {
           className="h-full w-full origin-left bg-[#F0440A]/70"
         />
       </div>
+
     </header>
   );
 }
