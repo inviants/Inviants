@@ -21,7 +21,7 @@ const stats = [
   {
     value: 12,
     suffix: "+",
-    label: "Events & Workshops",
+    label: "Innovation & Leads",
     description: "Experiences that inspire innovation.",
     icon: CalendarDays,
   },

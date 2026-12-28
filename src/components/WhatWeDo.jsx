@@ -32,9 +32,9 @@ const areas = [
   {
     number: "03",
     title: "Grow",
-    subtitle: "Careers & Placements",
+    subtitle: "Learn & Grow",
     description:
-      "Prepare for internships and placements with DSA practice, resume reviews, mock interviews, and mentorship.",
+      "Preparing  DSA practice, resume reviews, mock interviews, and mentorship.",
     icon: BriefcaseBusiness,
     tags: ["DSA", "Interview Prep", "Mentorship"],
   },

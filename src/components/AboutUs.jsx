@@ -126,7 +126,7 @@ export default function AboutUs() {
           <br />
 
           <span className="text-[#F0440A]">
-            Careers tomorrow.
+            Future tomorrow.
           </span>
         </motion.h1>
 
@@ -142,7 +142,7 @@ export default function AboutUs() {
   interviews, internships, and placements. Through our industry
   connections, professional network, and community, we help students
   discover opportunities and connect with potential employers to
-  take the next step in their careers.
+  take the next step.
         </motion.p>
 
         <motion.div
