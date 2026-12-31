@@ -22,6 +22,7 @@ import Careers from "./components/Careers/Careers";
 import CareerForm from "./components/Careers/Components/CareerForm";
 import MakeImpact from "./components/Impact/MakeImpact";
 
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -67,7 +68,6 @@ function AppContent() {
           {getDSARoutes()}
         </Routes>
       </div>
-
       {/* Footer */}
       {!isCodeStudio && <Footer />}
     </>

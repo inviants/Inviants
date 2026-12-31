@@ -1,0 +1,70 @@
+/* Only MapMarkers and EventDetails need these.
+   The layout and map are styled with Tailwind in IndiaMap.jsx. */
+
+/* Markers */
+.event-marker { cursor: pointer; outline: none; }
+.marker-pulse { fill: rgba(240, 68, 10, 0.25); animation: markerPulse 2s infinite; }
+.marker-outer { fill: #f0440a; stroke: #f0eee3; stroke-width: 2px; }
+.marker-inner { fill: #f0eee3; }
+.event-marker:hover .marker-outer { fill: #ff7a4a; }
+.event-marker:focus-visible .marker-outer { stroke: #f0440a; stroke-width: 3px; }
+
+@keyframes markerPulse {
+  from { r: 8; opacity: 0.8; }
+  to   { r: 17; opacity: 0; }
+}
+
+/* Selected event details */
+.event-details { width: 100%; color: #f0eee3; }
+
+.event-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+.event-details-header h3 { margin: 8px 0; font-size: 25px; font-weight: 600; }
+.event-details-header p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #a5a398;
+  font-size: 13px;
+}
+.event-details-header button { padding: 8px; border: 1px solid #33352f; cursor: pointer; }
+.event-details-header button:hover { background: #262927; }
+
+.event-count { display: flex; align-items: center; gap: 10px; margin: 22px 0; }
+.event-count strong { color: #f0440a; font-size: 32px; }
+.event-count span { color: #a5a398; font-size: 13px; }
+
+.event-list h4 { margin-bottom: 15px; font-size: 15px; font-weight: 600; }
+
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #33352f;
+}
+.event-item-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(240, 68, 10, 0.1);
+  color: #f0440a;
+}
+.event-item-content { flex: 1; min-width: 0; }
+.event-item-content h5 { margin: 0 0 5px; font-size: 13px; }
+.event-item-content span { color: #a5a398; font-size: 12px; }
+.event-status { color: #7dd6a2; font-size: 11px; white-space: nowrap; }
+
+@media (max-width: 639px) {
+  .event-status { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-pulse { animation: none; }
+}

@@ -4,6 +4,7 @@ import Sponsor from "../components/Sponsor";
 import SynStats from "../components/SynStats";
 import Synarch from "../components/Synarch";
 import WhatWeDo from "../components/WhatWeDo";
+import IndiaMap from "../india-event";
 
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       
       <WhatWeDo/>
       <Synarch/>
+      <IndiaMap/>
       <Sponsor/>
     
       
