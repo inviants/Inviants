@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import {
   Code2,
@@ -34,7 +33,7 @@ const areas = [
     title: "Grow",
     subtitle: "Learn & Grow",
     description:
-      "Preparing  DSA practice, resume reviews, mock interviews, and mentorship.",
+      "Preparing DSA practice, resume reviews, mock interviews, and mentorship.",
     icon: BriefcaseBusiness,
     tags: ["DSA", "Interview Prep", "Mentorship"],
   },
@@ -58,6 +57,80 @@ const areas = [
   },
 ];
 
+const cardVariants = {
+  hidden: {
+    opacity: 0,
+    x: 100,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+function AreaCard({ area }) {
+  const Icon = area.icon;
+
+  return (
+    <article className="group flex h-full min-h-[310px] flex-col border border-black/10 bg-[#F7F5EC] p-6 text-[#191919] transition-colors duration-300 hover:bg-[#191919] hover:text-[#F0EEE3] sm:min-h-[330px] sm:p-8">
+
+      {/* Card Header */}
+      <div className="mb-9 flex items-start justify-between">
+        <span className="font-mono text-sm text-black/40 transition-colors group-hover:text-white/40">
+          / {area.number}
+        </span>
+
+        <div className="flex h-12 w-12 items-center justify-center border border-black/15 transition-colors group-hover:border-[#F0440A] group-hover:bg-[#F0440A]">
+          <Icon
+            size={22}
+            strokeWidth={1.5}
+            className="transition-colors group-hover:text-white"
+          />
+        </div>
+      </div>
+
+      {/* Subtitle */}
+      <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-[#F0440A]">
+        {area.subtitle}
+      </p>
+
+      {/* Title */}
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h3 className="text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
+          {area.title}
+        </h3>
+
+        <ArrowUpRight
+          size={22}
+          className="shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+        />
+      </div>
+
+      {/* Description */}
+      <p className="max-w-lg text-sm leading-6 text-black/60 transition-colors group-hover:text-white/65">
+        {area.description}
+      </p>
+
+      {/* Tags */}
+      <div className="mt-auto flex flex-wrap gap-2 pt-7">
+        {area.tags.map((tag) => (
+          <span
+            key={tag}
+            className="border border-black/10 px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-black/60 transition-colors group-hover:border-white/20 group-hover:text-white/70"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+
+    </article>
+  );
+}
+
 export default function WhatWeDo() {
   return (
     <section
@@ -65,7 +138,8 @@ export default function WhatWeDo() {
       className="bg-[#F0EEE3] px-5 py-20 text-[#191919] sm:px-10 lg:px-16 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Section heading */}
+
+        {/* SECTION HEADING */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -90,9 +164,10 @@ export default function WhatWeDo() {
           </p>
         </motion.div>
 
-        {/* Left sticky image + right scrolling cards */}
+        {/* IMAGE + CARDS */}
         <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-          {/* Left image */}
+
+          {/* LEFT IMAGE */}
           <div className="lg:sticky lg:top-24">
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }}
@@ -108,81 +183,64 @@ export default function WhatWeDo() {
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/10" />
-
-           
-
-              
             </motion.div>
           </div>
 
-          {/* Right scrolling cards */}
-          <div className="space-y-5">
-            {areas.map((area, index) => {
-              const Icon = area.icon;
+          {/* MOBILE: STICKY ONE-BY-ONE CARDS */}
+          <div className="md:hidden">
 
-              return (
-                <motion.article
-                  key={area.number}
-                  initial={{ opacity: 0, y: 45 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: 0.05,
-                    ease: "easeOut",
+            {areas.map((area, index) => (
+              <div
+                key={area.number}
+                className="sticky"
+                style={{
+                  top: `${85 + index * 12}px`,
+                  zIndex: index + 1,
+                  height: "min(450px, calc(100svh - 110px))",
+                  marginBottom:
+                    index === areas.length - 1 ? "0" : "35px",
+                }}
+              >
+                <motion.div
+                  variants={cardVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{
+                    once: true,
+                    amount: 0.2,
                   }}
-                  className="group relative flex min-h-[310px] flex-col border border-black/10 bg-[#F7F5EC] p-6 transition-colors duration-300 hover:bg-[#191919] hover:text-[#F0EEE3] sm:min-h-[330px] sm:p-8"
+                  className="h-full"
                 >
-                  <div className="mb-9 flex items-start justify-between">
-                    <span className="font-mono text-sm text-black/40 transition-colors group-hover:text-white/40">
-                      / {area.number}
-                    </span>
+                  <AreaCard area={area} />
+                </motion.div>
+              </div>
+            ))}
 
-                    <div className="flex h-12 w-12 items-center justify-center border border-black/15 transition-colors group-hover:border-[#F0440A] group-hover:bg-[#F0440A]">
-                      <Icon
-                        size={22}
-                        strokeWidth={1.5}
-                        className="transition-colors group-hover:text-white"
-                      />
-                    </div>
-                  </div>
-
-                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-[#F0440A]">
-                    {area.subtitle}
-                  </p>
-
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <h3 className="text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">
-                      {area.title}
-                    </h3>
-
-                    <ArrowUpRight
-                      size={22}
-                      className="shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                    />
-                  </div>
-
-                  <p className="max-w-lg text-sm leading-6 text-black/60 transition-colors group-hover:text-white/65">
-                    {area.description}
-                  </p>
-
-                  <div className="mt-auto flex flex-wrap gap-2 pt-7">
-                    {area.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="border border-black/10 px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-black/60 transition-colors group-hover:border-white/20 group-hover:text-white/70"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </motion.article>
-              );
-            })}
           </div>
+
+          {/* DESKTOP: NORMAL SCROLLING CARDS */}
+          <div className="hidden space-y-5 md:block">
+
+            {areas.map((area) => (
+              <motion.div
+                key={area.number}
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{
+                  once: true,
+                  amount: 0.15,
+                }}
+              >
+                <AreaCard area={area} />
+              </motion.div>
+            ))}
+
+          </div>
+
         </div>
 
-        {/* Bottom CTA */}
+        {/* BOTTOM CTA */}
         <div className="mt-12 flex flex-col justify-between gap-5 border-t border-black/15 pt-6 sm:flex-row sm:items-center">
           <p className="text-sm text-black/55">
             More than a club. A space to build what comes next.
@@ -193,11 +251,13 @@ export default function WhatWeDo() {
             className="group inline-flex w-fit items-center gap-3 text-sm font-bold uppercase tracking-wider"
           >
             Be part of INVIANTS
+
             <span className="flex h-10 w-10 items-center justify-center bg-[#F0440A] text-white transition-transform group-hover:translate-x-1">
               <ArrowUpRight size={18} />
             </span>
           </Link>
         </div>
+
       </div>
     </section>
   );
